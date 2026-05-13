@@ -4,9 +4,6 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Heart, ShoppingBag, Star, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
 import { formatPrice } from "@/lib/utils";
 
 const products = [
@@ -21,7 +18,6 @@ const products = [
     rating: 4.8,
     reviews: 124,
     isNew: true,
-    size: "large",
   },
   {
     id: "2",
@@ -33,7 +29,6 @@ const products = [
     rating: 4.9,
     reviews: 87,
     isNew: false,
-    size: "small",
   },
   {
     id: "3",
@@ -46,7 +41,6 @@ const products = [
     rating: 4.7,
     reviews: 56,
     isNew: false,
-    size: "small",
   },
   {
     id: "4",
@@ -58,7 +52,6 @@ const products = [
     rating: 5.0,
     reviews: 203,
     isNew: true,
-    size: "large",
   },
   {
     id: "5",
@@ -70,7 +63,6 @@ const products = [
     rating: 4.6,
     reviews: 42,
     isNew: false,
-    size: "small",
   },
   {
     id: "6",
@@ -82,7 +74,6 @@ const products = [
     rating: 4.8,
     reviews: 65,
     isNew: true,
-    size: "small",
   },
 ];
 
@@ -94,134 +85,115 @@ export function FeaturedProducts() {
   return (
     <section className="section-padding">
       <div className="section-container">
-        {/* Section header */}
-        <div className="flex items-end justify-between mb-10">
+        {/* Header */}
+        <div className="flex items-end justify-between mb-8">
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">
+            <p className="text-xs uppercase tracking-[0.15em] text-gray-400 mb-1">
               Tanlangan kolleksiya
             </p>
-            <h2 className="font-display text-2xl md:text-3xl tracking-tight">
+            <h2 className="font-display text-2xl md:text-3xl text-gray-900 tracking-tight">
               Mashhur mahsulotlar
             </h2>
           </div>
-          <Button asChild variant="ghost" className="text-sm text-muted-foreground gap-1 hidden md:flex">
-            <Link href="/products">
-              Barchasi <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </Button>
+          <Link
+            href="/products"
+            className="hidden md:flex items-center gap-1 text-sm text-primary-600 hover:text-primary-700 font-medium transition-colors"
+          >
+            Barchasi <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
 
-        {/* Woodline-style premium grid: 2 large + 4 small layout */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-          {products.map((product, i) => {
-            const isLarge = product.size === "large";
-            return (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.06 }}
-                className={isLarge ? "col-span-2 row-span-2" : "col-span-1"}
-              >
-                <Card className="group h-full overflow-hidden border-0 rounded-lg bg-zinc-50 shadow-none hover:shadow-md transition-shadow duration-300">
-                  <Link href={`/products/${product.slug}`} className="block h-full">
-                    {/* Image */}
-                    <div className={`relative overflow-hidden ${isLarge ? "aspect-[4/5] md:aspect-[3/4]" : "aspect-[3/4]"}`}>
-                      <div
-                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                        style={{ backgroundImage: `url(${product.image})` }}
-                      />
+        {/* Uniform product grid — all same size */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3 md:gap-4">
+          {products.map((product, i) => (
+            <motion.div
+              key={product.id}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: i * 0.05 }}
+            >
+              <div className="group bg-white border border-gray-100 rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <Link href={`/products/${product.slug}`} className="block">
+                  {/* Image */}
+                  <div className="relative aspect-square overflow-hidden bg-gray-50">
+                    <div
+                      className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                      style={{ backgroundImage: `url(${product.image})` }}
+                    />
 
-                      {/* Badges */}
-                      <div className="absolute top-3 left-3 flex gap-1.5">
-                        {product.isNew && (
-                          <Badge className="rounded-sm text-[10px] tracking-wider bg-zinc-900 hover:bg-zinc-900">
-                            Yangi
-                          </Badge>
-                        )}
-                        {product.discountPrice && (
-                          <Badge variant="destructive" className="rounded-sm text-[10px] tracking-wider">
-                            -{Math.round((1 - product.discountPrice / product.price) * 100)}%
-                          </Badge>
-                        )}
-                      </div>
-
-                      {/* Hover actions — Askona style */}
-                      <div className="absolute top-3 right-3 flex flex-col gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                        <Button
-                          variant="secondary"
-                          size="icon"
-                          className="h-8 w-8 rounded-full bg-white/90 backdrop-blur-sm shadow-sm hover:bg-white"
-                          onClick={(e) => e.preventDefault()}
-                          aria-label="Sevimli"
-                        >
-                          <Heart className="w-3.5 h-3.5" />
-                        </Button>
-                        <Button
-                          variant="secondary"
-                          size="icon"
-                          className="h-8 w-8 rounded-full bg-white/90 backdrop-blur-sm shadow-sm hover:bg-white"
-                          onClick={(e) => e.preventDefault()}
-                          aria-label="Savat"
-                        >
-                          <ShoppingBag className="w-3.5 h-3.5" />
-                        </Button>
-                      </div>
-
-                      {/* Quick add on large cards */}
-                      {isLarge && (
-                        <div className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-                          <Button
-                            className="w-full bg-white/95 text-zinc-900 hover:bg-white backdrop-blur-sm shadow-md rounded-lg"
-                            onClick={(e) => e.preventDefault()}
-                          >
-                            <ShoppingBag className="w-4 h-4 mr-1" />
-                            Savatga qo&apos;shish
-                          </Button>
-                        </div>
+                    {/* Badges */}
+                    <div className="absolute top-2 left-2 flex flex-col gap-1">
+                      {product.isNew && (
+                        <span className="px-2 py-0.5 bg-primary-500 text-white text-[10px] font-semibold uppercase tracking-wider rounded">
+                          Yangi
+                        </span>
+                      )}
+                      {product.discountPrice && (
+                        <span className="px-2 py-0.5 bg-red-500 text-white text-[10px] font-semibold rounded">
+                          -{Math.round((1 - product.discountPrice / product.price) * 100)}%
+                        </span>
                       )}
                     </div>
 
-                    {/* Info */}
-                    <div className={`p-3 ${isLarge ? "md:p-4" : ""}`}>
-                      <p className="text-[11px] text-muted-foreground uppercase tracking-wider mb-1">
-                        {product.category}
-                      </p>
-                      <h3 className={`font-medium mb-1.5 group-hover:text-zinc-500 transition-colors leading-tight ${isLarge ? "text-base md:text-lg" : "text-sm"}`}>
-                        {product.name}
-                      </h3>
-                      <div className="flex items-center gap-1 mb-2">
-                        <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                        <span className="text-xs text-muted-foreground">
-                          {product.rating} ({product.reviews})
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className={`font-semibold ${isLarge ? "text-base" : "text-sm"}`}>
-                          {formatPrice(product.discountPrice || product.price)}
-                        </span>
-                        {product.discountPrice && (
-                          <span className="text-xs text-muted-foreground line-through">
-                            {formatPrice(product.price)}
-                          </span>
-                        )}
-                      </div>
+                    {/* Hover actions */}
+                    <div className="absolute top-2 right-2 flex flex-col gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                      <button
+                        className="w-8 h-8 rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-50 transition-colors"
+                        onClick={(e) => e.preventDefault()}
+                        aria-label="Sevimli"
+                      >
+                        <Heart className="w-3.5 h-3.5 text-gray-600" />
+                      </button>
+                      <button
+                        className="w-8 h-8 rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-50 transition-colors"
+                        onClick={(e) => e.preventDefault()}
+                        aria-label="Savat"
+                      >
+                        <ShoppingBag className="w-3.5 h-3.5 text-gray-600" />
+                      </button>
                     </div>
-                  </Link>
-                </Card>
-              </motion.div>
-            );
-          })}
+                  </div>
+
+                  {/* Info */}
+                  <div className="p-3">
+                    <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-0.5">
+                      {product.category}
+                    </p>
+                    <h3 className="text-sm font-medium text-gray-900 mb-1 leading-tight line-clamp-2 group-hover:text-primary-600 transition-colors">
+                      {product.name}
+                    </h3>
+                    <div className="flex items-center gap-1 mb-1.5">
+                      <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                      <span className="text-xs text-gray-400">
+                        {product.rating} ({product.reviews})
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-bold text-gray-900">
+                        {formatPrice(product.discountPrice || product.price)}
+                      </span>
+                      {product.discountPrice && (
+                        <span className="text-xs text-gray-400 line-through">
+                          {formatPrice(product.price)}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            </motion.div>
+          ))}
         </div>
 
         {/* Mobile CTA */}
-        <div className="mt-8 text-center md:hidden">
-          <Button asChild variant="outline" className="rounded-full">
-            <Link href="/products">
-              Barcha mahsulotlar <ArrowRight className="w-3.5 h-3.5 ml-1" />
-            </Link>
-          </Button>
+        <div className="mt-6 text-center md:hidden">
+          <Link
+            href="/products"
+            className="inline-flex items-center gap-1 text-sm text-primary-600 font-medium"
+          >
+            Barcha mahsulotlar <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
       </div>
     </section>

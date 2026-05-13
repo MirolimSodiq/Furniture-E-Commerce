@@ -5,81 +5,43 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const categories = [
-  {
-    name: "Mebel",
-    slug: "mebel",
-    image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80",
-    count: 148,
-    span: "col-span-2 row-span-2",
-    aspect: "aspect-square",
-  },
-  {
-    name: "Yoritish",
-    slug: "yoritish",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80",
-    count: 36,
-    span: "col-span-1",
-    aspect: "aspect-square",
-  },
-  {
-    name: "Aksessuarlar",
-    slug: "aksessuarlar",
-    image: "https://images.unsplash.com/photo-1616046229478-9901c5536a45?w=600&q=80",
-    count: 72,
-    span: "col-span-1",
-    aspect: "aspect-square",
-  },
+  { name: "Matraslar", slug: "matraslar", image: "/imgi_1299_hemnes-daybed-frame-with-3-drawers-white__1036901_pe838568_s5.jpg", count: 64 },
+  { name: "Krovatlar", slug: "krovatlar", image: "/imgi_1313_radmansoe-bed-frame-brown-walnut-effect__1474366_pe998029_s5.jpg", count: 48 },
+  { name: "Divanlar", slug: "divanlar", image: "/imgi_1323_jaernvaeg-rug-low-pile-ornament-pattern-beige-dark-beige__1489230_pe1003704_s5.jpg", count: 36 },
+  { name: "Mebel", slug: "mebel", image: "/imgi_1324_jaernvaeg-rug-low-pile-ornament-pattern-beige-dark-beige__1489216_pe1003691_s5.jpg", count: 82 },
 ];
 
 export function CategoryGrid() {
   return (
-    <section className="section-padding bg-zinc-50">
+    <section className="section-padding bg-gray-50">
       <div className="section-container">
-        {/* Header */}
-        <div className="flex items-end justify-between mb-10">
-          <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">
-              Turkumlar
-            </p>
-            <h2 className="font-display text-2xl md:text-3xl tracking-tight">
-              Toifalar bo&apos;yicha tanlang
-            </h2>
-          </div>
+        <div className="flex items-end justify-between mb-8">
+          <h2 className="font-display text-2xl md:text-3xl text-gray-900 tracking-tight">
+            Toifalar bo&apos;yicha tanlang
+          </h2>
+          <Link href="/products" className="hidden md:flex items-center gap-1 text-sm text-primary-600 hover:text-primary-700 font-medium">
+            Barchasi <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
 
-        {/* Grid — Woodline large image style */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
           {categories.map((cat, i) => (
             <motion.div
               key={cat.slug}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
-              className={cat.span}
+              transition={{ duration: 0.35, delay: i * 0.06 }}
             >
-              <Link
-                href={`/categories/${cat.slug}`}
-                className={`group relative block ${cat.aspect} rounded-lg overflow-hidden`}
-              >
+              <Link href={`/categories/${cat.slug}`} className="group block rounded-lg overflow-hidden relative aspect-[4/3]">
                 <div
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
                   style={{ backgroundImage: `url(${cat.image})` }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-
-                <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6">
-                  <h3 className="text-white font-display text-lg md:text-xl mb-1">
-                    {cat.name}
-                  </h3>
-                  <div className="flex items-center justify-between">
-                    <p className="text-white/60 text-xs">
-                      {cat.count} mahsulot
-                    </p>
-                    <div className="w-8 h-8 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                      <ArrowRight className="w-4 h-4 text-white" />
-                    </div>
-                  </div>
+                <div className="absolute bottom-0 left-0 right-0 p-4">
+                  <h3 className="text-white font-semibold text-sm md:text-base">{cat.name}</h3>
+                  <p className="text-white/60 text-xs">{cat.count} mahsulot</p>
                 </div>
               </Link>
             </motion.div>

@@ -23,15 +23,7 @@ export const metadata: Metadata = {
   },
   description:
     "Yuqori sifatli, zamonaviy va klassik mebel kolleksiyasi. Uyingizni Woodline Style bilan bezang.",
-  keywords: [
-    "mebel",
-    "furniture",
-    "divan",
-    "stol",
-    "shkaf",
-    "premium mebel",
-    "woodline",
-  ],
+  keywords: ["mebel", "furniture", "divan", "stol", "shkaf", "premium mebel", "woodline"],
   openGraph: {
     title: "Woodline Style — Premium Mebel",
     description: "Yuqori sifatli mebel kolleksiyasi",
@@ -47,9 +39,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="uz" className={`${inter.variable} ${playfair.variable}`} suppressHydrationWarning>
-      <body className="min-h-screen bg-background font-sans antialiased">
+      <body className="min-h-screen bg-white font-sans antialiased">
         <Header />
-        <main className="flex-1">{children}</main>
+        <main>{children}</main>
         <Footer />
       </body>
     </html>
